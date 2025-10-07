@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require("express");
 const path = require("path");
 const userRoute = require("./routes/user");
@@ -8,10 +10,10 @@ const { checkForAuthenticationCookie } = require("./middlewares/authentication")
 const Blog = require('./models/blog');
 
 const app = express();
-const PORT = 8002;
+const PORT = process.env.PORT || 8002;
 
 mongoose
-  .connect("mongodb://127.0.0.1:27017/blogbloom")
+  .connect(process.env.MONGO_URL)
   .then((e) => console.log("Connectd to MongoDB Database"));
 
 app.set("view engine", "ejs");
